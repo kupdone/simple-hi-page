@@ -1,0 +1,17 @@
+# Netlify build settings — the Vite/TanStack SPA lives in `dist/client`.
+[build]
+  command = "bun run build:dev"
+  publish = "dist/client"
+
+# SPA fallback: every unmatched route serves the prerendered shell so
+# TanStack Router can hydrate and route on the client.
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
+
+# Long-cache hashed assets emitted by Vite.
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
